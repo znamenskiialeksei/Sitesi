@@ -257,6 +257,108 @@
         "reveal": "always",
         "panel": "new"
       }
+    },
+    {
+      "label": "Villa Core: Проверка инвариантов, DLP и синтаксиса",
+      "type": "shell",
+      "command": "node 02_КОД_И_АВТОМАТИЗАЦИЯ/scripts/check_invariants.js",
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "Villa Core: Проверка синтаксиса GAS",
+      "type": "shell",
+      "command": "node 02_КОД_И_АВТОМАТИЗАЦИЯ/scripts/verify_gas_syntax.js",
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "Villa Core: Создать точку отката",
+      "type": "shell",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File 02_КОД_И_АВТОМАТИЗАЦИЯ/scripts/checkpoint_manager.ps1 -Mode Create",
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "Villa Core: Список точек отката",
+      "type": "shell",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File 02_КОД_И_АВТОМАТИЗАЦИЯ/scripts/checkpoint_manager.ps1 -Mode List",
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "Villa Core: Стартовый пульт и карта ссылок [Start Hub]",
+      "type": "shell",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -Command \"Get-Content -LiteralPath '00_ЯДРО_ПРАВИЛА_И_ПАСПОРТ/PROJECT_PASSPORT.md' -TotalCount 35 -Encoding UTF8; node 02_КОД_И_АВТОМАТИЗАЦИЯ/scripts/check_invariants.js\"",
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "Villa Core: Тест модулей Google Таблиц [sheets_smart_format]",
+      "type": "shell",
+      "command": "node 02_КОД_И_АВТОМАТИЗАЦИЯ/scripts/sheets_smart_format.js --self-test",
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "Villa Core: Проверить потребность в дооснащении [Dynamic Adopt Audit]",
+      "type": "shell",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -Command \"& { $aud = Join-Path $env:USERPROFILE '.gemini\\config\\plugins\\villa-core-standard\\skills\\project-adopt\\scripts\\adopt_audit.js'; if (Test-Path -LiteralPath $aud) { node $aud --target . } else { node 02_КОД_И_АВТОМАТИЗАЦИЯ/scripts/check_invariants.js } }\"",
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
     }
   ]
 }
