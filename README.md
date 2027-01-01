@@ -1,4 +1,4 @@
-# VILLA TURAMAN — AIRBNB PLATFORM v2.0 🌟
+# VILLA TURAMAN - AIRBNB PLATFORM v2.0 🌟
 
 > **Современная премиальная платформа бронирования виллы с разделением личного кабинета Путешественника (Guest Cabinet) и личного кабинета Хозяина (Host Cabinet), декомпозированной архитектурой и интеграцией с Google Sheets CRM.**
 

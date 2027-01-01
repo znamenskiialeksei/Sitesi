@@ -24,4 +24,7 @@ yarn-error.log*
 /ЛЕНТА_ПЛАНОВ_И_ИЗМЕНЕНИЙ.md
 /_BACKUPS/
 /scratch/
+/.checkpoints/
+/_КАРАНТИН_КОПИЙ/
+/_ROLLBACK_STASH*/
 
